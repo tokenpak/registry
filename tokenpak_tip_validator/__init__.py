@@ -49,4 +49,4 @@ __all__ = [
     "validate_capability_set",
 ]
 
-__version__ = "0.1.0"
+__version__ = "0.1.2"

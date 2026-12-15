@@ -4,7 +4,14 @@ All notable changes to this repo are recorded here. Covers both the `tokenpak-ti
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The Python package follows [Semantic Versioning](https://semver.org/); schemas follow the TIP-1.0 version-shape rule from Architecture Standard §11.7 (`-v<MAJOR>` only in `$id`).
 
-## [Unreleased] — Wire-header reference-implementation caveat
+## [Unreleased] — Validator packaging
+
+### Fixed
+
+- Include the schemas and capability catalog in the validator distribution so installed schema and profile checks work outside a source checkout. An explicit registry directory still takes priority.
+- Match the Python module version to the package metadata.
+
+### Wire-header reference-implementation caveat
 
 ### Changed
 
