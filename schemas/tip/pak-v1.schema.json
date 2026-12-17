@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://docs.tokenpak.ai/schemas/tip/pak-v1.json",
   "title": "TIP-1.0 Pak — Portable AI Knowledge bundle",
-  "description": "A Pak is a portable, AI-ready knowledge bundle that can be injected into prompts, handed off across sessions, or shared across agents. The 5 canonical subtypes (Vault / Interaction / Decision / Recall / Handoff) are defined by the MultiPak specification. Local-only — Pak content NEVER crosses the license-validation egress boundary. See https://docs.tokenpak.ai/protocol/multipak-pak.",
+  "description": "A Pak is a portable, AI-ready knowledge bundle that can be injected into prompts, handed off across sessions, or shared across agents. The 5 canonical subtypes (Vault / Interaction / Decision / Recall / Handoff) are defined by the PakRecall specification. Local-only — Pak content NEVER crosses the license-validation egress boundary. See https://docs.tokenpak.ai/recall/.",
   "type": "object",
   "required": ["pak_id", "pak_type", "title", "summary", "scope", "source", "status", "authority", "confidence", "retention"],
   "additionalProperties": false,
@@ -15,7 +15,7 @@
     "pak_type": {
       "type": "string",
       "enum": ["vault", "interaction", "decision", "recall", "handoff"],
-      "description": "Canonical Pak subtype per the MultiPak specification. Deprecated aliases (project/memory/context) are accepted on read for backward compatibility (target removal: v3.0.0); receivers normalize to canonical."
+      "description": "Canonical Pak subtype per the PakRecall specification. Deprecated aliases (project/memory/context) are accepted on read for backward compatibility (target removal: v3.0.0); receivers normalize to canonical."
     },
     "title": {
       "type": "string",
@@ -64,7 +64,7 @@
     },
     "anchors": {
       "type": "array",
-      "description": "Content-addressed references to exact source text. Hydration restores snippet bytes from the anchor store at ~/.tokenpak/pro/state/multipak/anchors/<source_hash>.",
+      "description": "Content-addressed references to exact source text. Hydration restores snippet bytes from the anchor store at <TOKENPAK_HOME>/pro/state/pak_recall/anchors/<source_hash> (legacy: pro/state/multipak/anchors/<source_hash>).",
       "items": {
         "type": "object",
         "required": ["anchor_id", "source_hash"],

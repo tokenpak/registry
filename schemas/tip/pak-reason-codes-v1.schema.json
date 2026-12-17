@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://docs.tokenpak.ai/schemas/tip/pak-reason-codes-v1.json",
   "title": "TIP-1.0 Pak Reason Codes — Recall observability registry",
-  "description": "Catalogue of reason-code values that may be attached to a Pak via the recall storage join table `pak_reason_codes`. Codes are observability tags surfacing why a Pak was selected; they do NOT drive ranking on the OSS side. OSS persistence + inspection is transparent; scoring against these codes is Pro daemon behaviour. New OSS-side codes require a specification amendment. Pro-only extensions are admitted via a sibling `pak-reason-codes-v1.pro.json` overlay and MUST NOT be required by OSS receivers. See https://docs.tokenpak.ai/protocol/multipak-recall.",
+  "description": "Catalogue of reason-code values that may be attached to a Pak via the recall storage join table `pak_reason_codes`. Codes are observability tags surfacing why a Pak was selected; they do NOT drive ranking on the OSS side. OSS persistence + inspection is transparent; scoring against these codes is Pro daemon behaviour. New OSS-side codes require a specification amendment. Pro-only extensions are admitted via a sibling `pak-reason-codes-v1.pro.json` overlay and MUST NOT be required by OSS receivers. See https://docs.tokenpak.ai/recall/reason-codes/.",
   "type": "object",
   "additionalProperties": false,
   "required": ["version", "codes"],

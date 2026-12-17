@@ -112,61 +112,61 @@
     },
     {
       "id": "tip.pak.capture",
-      "description": "MultiPak: component can create a Pak from a source — file, LLM response, tool output, or manual input. Capture is opt-in per platform. Captured Interaction Paks land in ~/.tokenpak/pro/state/multipak/paks/ encrypted at rest; the Pak schema is defined in schemas/tip/pak-v1.json.",
+      "description": "PakRecall: component can create a Pak from a source — file, LLM response, tool output, or manual input. Capture is opt-in per platform. Captured Interaction Paks land in <TOKENPAK_HOME>/pro/state/pak_recall/paks/ (legacy: pro/state/multipak/paks/) encrypted at rest; the Pak schema is defined in schemas/tip/pak-v1.json.",
       "class": "profile-specific",
       "profiles": ["tip-paid-local-daemon"]
     },
     {
       "id": "tip.pak.index",
-      "description": "MultiPak: component indexes Paks for retrieval. v1 uses SQLite FTS5; embeddings deferred to a later phase. Index is local-only and never crosses the license-validation egress boundary.",
+      "description": "PakRecall: component indexes Paks for retrieval. v1 uses SQLite FTS5; embeddings deferred to a later phase. Index is local-only and never crosses the license-validation egress boundary.",
       "class": "profile-specific",
       "profiles": ["tip-paid-local-daemon"]
     },
     {
       "id": "tip.pak.recall",
-      "description": "MultiPak: component retrieves Paks matching a query within scope, ranked. Returns a no-memory result for unrelated queries. Recency is a boost, not a trigger. Cross-project leakage is blocked by default.",
+      "description": "PakRecall: component retrieves Paks matching a query within scope, ranked. Returns a no-memory result for unrelated queries. Recency is a boost, not a trigger. Cross-project leakage is blocked by default.",
       "class": "profile-specific",
       "profiles": ["tip-paid-local-daemon"]
     },
     {
       "id": "tip.pak.hydrate",
-      "description": "MultiPak: component restores exact source snippets (anchors) for a Pak when summaries are insufficient. Hydration events are policy-gated (token budget, platform permission, sensitive-Pak block list) and audit-logged.",
+      "description": "PakRecall: component restores exact source snippets (anchors) for a Pak when summaries are insufficient. Hydration events are policy-gated (token budget, platform permission, sensitive-Pak block list) and audit-logged.",
       "class": "profile-specific",
       "profiles": ["tip-paid-local-daemon"]
     },
     {
       "id": "tip.pak.promote",
-      "description": "MultiPak: component can promote an Interaction Pak to Decision authority via explicit user action. Decision Paks have authority='user_approved' and retention='persistent'.",
+      "description": "PakRecall: component can promote an Interaction Pak to Decision authority via explicit user action. Decision Paks have authority='user_approved' and retention='persistent'.",
       "class": "profile-specific",
       "profiles": ["tip-paid-local-daemon"]
     },
     {
       "id": "tip.context.package",
-      "description": "MultiPak: component builds a Context Package from selected Paks for the current request. Package schema is defined in schemas/tip/context-package-v1.json. Every package emits a coverage state.",
+      "description": "PakRecall: component builds a Context Package from selected Paks for the current request. Package schema is defined in schemas/tip/context-package-v1.json. Every package emits a coverage state.",
       "class": "profile-specific",
       "profiles": ["tip-paid-local-daemon"]
     },
     {
       "id": "tip.context.handoff",
-      "description": "MultiPak: component builds a target-specific Handoff Pak for another tool or platform. Handoff Pak content is encrypted at rest and never written decrypted to disk.",
+      "description": "PakRecall: component builds a target-specific Handoff Pak for another tool or platform. Handoff Pak content is encrypted at rest and never written decrypted to disk.",
       "class": "profile-specific",
       "profiles": ["tip-paid-local-daemon"]
     },
     {
       "id": "tip.context.resume",
-      "description": "MultiPak: component continues a workflow from a prior Handoff Pak — restores intent, files changed, acceptance criteria, and risks for a downstream agent.",
+      "description": "PakRecall: component continues a workflow from a prior Handoff Pak — restores intent, files changed, acceptance criteria, and risks for a downstream agent.",
       "class": "profile-specific",
       "profiles": ["tip-paid-local-daemon"]
     },
     {
       "id": "tip.context.coverage",
-      "description": "MultiPak: component scores Context Coverage on every package. States: complete / partial / low_confidence / missing_required_context / blocked_by_policy / not_found.",
+      "description": "PakRecall: component scores Context Coverage on every package. States: complete / partial / low_confidence / missing_required_context / blocked_by_policy / not_found.",
       "class": "profile-specific",
       "profiles": ["tip-paid-local-daemon"]
     },
     {
       "id": "tip.context.policy",
-      "description": "MultiPak: component evaluates privacy / scope / budget policy on a candidate package before delivery — cross-project leakage gate, sensitive-Pak block list, hydration budget enforcement, per-platform permission checks.",
+      "description": "PakRecall: component evaluates privacy / scope / budget policy on a candidate package before delivery — cross-project leakage gate, sensitive-Pak block list, hydration budget enforcement, per-platform permission checks.",
       "class": "profile-specific",
       "profiles": ["tip-paid-local-daemon"]
     }
