@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.tokenpak.ai/schemas/protocol/headers-v1.json",
+  "title": "TPK-1.0 Wire Headers",
+  "description": "Canonical X-TokenPak-* headers carried on data-plane requests and responses. See https://docs.tokenpak.ai/protocol/transport-bindings for normative text. TPK-1.0 headers are informational metadata; they never alter the request body (Architecture §5.1 byte-fidelity rule). IMPLEMENTATION STATUS (as of schema-2026-07-18): this schema specifies the reserved TPK-1.0 wire-header contract, but none of the 13 X-TokenPak-* headers declared below are currently emitted or read by the TokenPak reference proxy. The contract is specified and reserved, not yet live-wired. Do not build an integration against this schema expecting these headers to appear on the wire today; check the reference proxy's own header handling for current behavior. This note applies to every header property in this document and is stated once here rather than repeated on each one.",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "X-TokenPak-TIP-Version": {
+      "type": "string",
+      "pattern": "^TIP-\\d+\\.\\d+$",
+      "description": "TIP version the emitter is using. Example: TPK-1.0. MUST be present on every TIP-aware request and response."
+    },
+    "X-TokenPak-Profile": {
+      "type": "string",
+      "description": "Profile identifier the emitter conforms to. One of tip-proxy, tip-companion, tip-adapter, tip-plugin, tip-dashboard-consumer. See capabilities.schema.json for the authoritative profile list."
+    },
+    "X-TokenPak-Capability": {
+      "type": "string",
+      "description": "Comma-separated list of TIP capability labels the emitter publishes for this request. Format: one or more tip.<name> or ext.<ns>.<name> tokens separated by ','. Example: 'tip.compression.v1,tip.byte-preserved-passthrough'."
+    },
+    "X-TokenPak-Cache-Origin": {
+      "type": "string",
+      "enum": ["proxy", "client", "unknown"],
+      "description": "Classification of any observed cache hit for this response. 'proxy' = TokenPak cache served the response; 'client' = provider cache served it (inferred from response); 'unknown' = cannot attribute (Constitution §5.3 — never over-claim). Required on every response TIP telemetry row."
+    },
+    "X-TokenPak-Savings-Tokens": {
+      "type": "string",
+      "pattern": "^[0-9]+$",
+      "description": "Token savings attributed to this request by compression, as a non-negative integer. Cache savings are reported separately; this header never sums compression + cache into one number. Optional on response; absent means 0 or unmeasured."
+    },
+    "X-TokenPak-Savings-Cost": {
+      "type": "string",
+      "pattern": "^[0-9]+(\\.[0-9]+)?$",
+      "description": "Cost savings in USD attributed to this request, as a non-negative decimal. See X-TokenPak-Savings-Tokens for cache vs compression attribution rule."
+    },
+    "X-TokenPak-Request-Id": {
+      "type": "string",
+      "description": "Stable identifier for this request used for correlating telemetry rows, cache lookups, and log lines. Format: opaque string (UUID v7 preferred). Request-side emitter sets it; response-side emitter echoes it unchanged."
+    },
+    "X-TokenPak-Compression-Ms": {
+      "type": "string",
+      "pattern": "^[0-9]+(\\.[0-9]+)?$",
+      "description": "Time spent in the compression stage, in milliseconds. Part of the <50ms overhead budget (Constitution §5 performance principle)."
+    },
+    "X-TokenPak-Intent-Class": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Intent Layer (Phase 0) — TokenPak's classification of the request's intent. One of the 10 canonical intents enumerated in tokenpak/proxy/intent_policy.py (e.g. 'code_change', 'debug', 'query'). Emitted on the wire ONLY when the resolved request adapter declares the 'tip.intent.contract-headers-v1' capability per the Provider Adapter Standard §4.3; absent otherwise (kept in local telemetry only)."
+    },
+    "X-TokenPak-Intent-Confidence": {
+      "type": "string",
+      "pattern": "^(0(\\.[0-9]+)?|1(\\.0+)?)$",
+      "description": "Intent Layer (Phase 0) — classifier confidence in [0.0, 1.0] as a decimal string. Emission gated by 'tip.intent.contract-headers-v1' (see X-TokenPak-Intent-Class)."
+    },
+    "X-TokenPak-Intent-Subtype": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Intent Layer (Phase 0) — optional refinement of Intent-Class (e.g. 'bug_fix' under 'code_change'). Same emission gate as X-TokenPak-Intent-Class."
+    },
+    "X-TokenPak-Contract-Risk": {
+      "type": "string",
+      "enum": ["low", "medium", "high"],
+      "description": "Intent Layer (Phase 0) — risk classification of the resolved TIP intent contract. Same emission gate as X-TokenPak-Intent-Class."
+    },
+    "X-TokenPak-Contract-Id": {
+      "type": "string",
+      "description": "Intent Layer (Phase 0) — ULID of the per-request TIP intent contract. One-to-one with X-TokenPak-Request-Id in Phase 0; diverges in Intent-2+ when one contract spawns multiple requests via clarification round-trips. Same emission gate as X-TokenPak-Intent-Class."
+    }
+  }
+}
