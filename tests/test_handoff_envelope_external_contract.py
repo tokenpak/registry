@@ -1,17 +1,16 @@
 """Pins the handoff-envelope schema's external-consumer contract surface.
 
-The private ``tokenpak-paid`` PAKPlan handoff-envelope bridge
-(``tokenpak_paid/pakplan/schemas/handoff_envelope.py``) re-implements a
-minimal, dependency-free check of this schema's normative shape rather than
-installing this package (the ``schemas/`` tree is not shipped as packaged
-data — see ``tokenpak_tip_validator/schema.py``). That means drift between
-this schema and the private module's hardcoded constants is invisible to
-either repo's CI on its own.
+The external ``tokenpak-paid`` PakRecall handoff-envelope bridge
+re-implements a minimal, dependency-free check of this schema's normative shape
+rather than installing this package (the ``schemas/`` tree is not shipped as
+packaged data — see ``tokenpak_tip_validator/schema.py``). That means drift
+between this schema and the downstream module's hardcoded constants is invisible
+to either repo's CI on its own.
 
 This test is the registry-side half of that guard: it pins the exact fields
-the private consumer depends on (``$id``, the ``schema_version`` const, the
+the external consumer depends on (``$id``, the ``schema_version`` const, the
 top-level ``required`` set, and the ``stop.condition`` enum). If this test
-fails, the private PAKPlan bridge's ``REQUIRED_TOP_LEVEL_FIELDS``,
+fails, the external PakRecall bridge's ``REQUIRED_TOP_LEVEL_FIELDS``,
 ``ALLOWED_STOP_CONDITIONS``, ``SCHEMA_VERSION``, and ``PUBLIC_SCHEMA_ID``
 constants need a coordinated update in the same change.
 """
@@ -24,8 +23,8 @@ from pathlib import Path
 REGISTRY_ROOT = Path(__file__).resolve().parent.parent
 SCHEMA_PATH = REGISTRY_ROOT / "schemas" / "tip" / "handoff-envelope-v1.schema.json"
 
-# Mirrors tokenpak_paid/pakplan/schemas/handoff_envelope.py in the tokenpak-paid
-# repo. Keep these two definitions in sync by hand; this test is what makes
+# Mirrors the downstream handoff_envelope schema constants in tokenpak-paid.
+# Keep these two definitions in sync by hand; this test is what makes
 # the drift visible instead of silent.
 EXPECTED_SCHEMA_ID = "https://docs.tokenpak.ai/schemas/tip/handoff-envelope-v1.json"
 EXPECTED_SCHEMA_VERSION = "1.0"
