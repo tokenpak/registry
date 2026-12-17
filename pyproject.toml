@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tokenpak-tip-validator"
-version = "0.1.1"
-description = "Conformance validator for the TokenPak Integration Protocol (TIP-1.0)."
+version = "0.1.2"
+description = "Conformance validator for the TokenPak Integrity Protocol (TIP-1.0)."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
@@ -34,6 +34,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "pytest>=7.0",
+    "setuptools>=70.1",
 ]
 
 [project.scripts]
@@ -44,12 +45,23 @@ Homepage = "https://tokenpak.ai"
 Repository = "https://github.com/tokenpak/registry"
 Documentation = "https://docs.tokenpak.ai/protocol/conformance"
 
-[tool.setuptools.packages.find]
-include = ["tokenpak_tip_validator*"]
-exclude = ["tests*", "test_vectors*", "schemas*"]
+# Map the canonical registry files into a private package directory. Keep
+# source checkouts and wheels on the same schema set without a generated copy.
+[tool.setuptools]
+packages = ["tokenpak_tip_validator", "tokenpak_tip_validator._data"]
+include-package-data = false
+
+[tool.setuptools.package-dir]
+"tokenpak_tip_validator._data" = "."
 
 [tool.setuptools.package-data]
 tokenpak_tip_validator = ["py.typed"]
+"tokenpak_tip_validator._data" = [
+    "capability-catalog.json",
+    "schemas/version.json",
+    "schemas/tip/*.json",
+    "schemas/manifests/*.json",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

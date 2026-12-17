@@ -1,6 +1,6 @@
 # TIP-1.0 Schemas
 
-Machine-readable JSON schemas for the TokenPak Integration Protocol.
+Machine-readable JSON schemas for the TokenPak Integrity Protocol.
 Normative text for each schema lives in the docs repo at
 [`docs/protocol/`](https://github.com/tokenpak/docs/tree/main/docs/protocol).
 

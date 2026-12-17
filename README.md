@@ -4,14 +4,18 @@
 >
 > This registry repo is for **TIP-1.0 protocol adopters** (third-party adapter/plugin authors, alternate proxy implementers) and CI tooling. End users don't need anything from here.
 
-Platform-neutral plugin registry for [TokenPak](https://tokenpak.ai) + machine-readable home of the **TokenPak Integration Protocol (TIP-1.0)**:
+Platform-neutral plugin registry for [TokenPak](https://tokenpak.ai) + machine-readable home of the **TokenPak Integrity Protocol (TIP-1.0)**:
 
 - `schemas/tip/` — the canonical TIP-1.0 schemas (headers, metadata, telemetry-event, error, capabilities, compatibility, intent-contract — the latter at `draft` status under Intent Layer Phase 0)
 - `schemas/manifests/` — the 4 manifest schemas (adapter, plugin, provider-profile, client-profile)
 - `test_vectors/` — JSON fixtures covering every conformance area + one golden case per profile
-- `tokenpak_tip_validator/` — the `tokenpak-tip-validator` Python package ([PyPI 0.1.0](https://pypi.org/project/tokenpak-tip-validator/0.1.0/)) — conformance validator, **for implementers only**; if you're using TokenPak, you don't need to install this
+- `tokenpak_tip_validator/` — the `tokenpak-tip-validator` Python package ([PyPI releases](https://pypi.org/project/tokenpak-tip-validator/)) — conformance validator, **for implementers only**; if you're using TokenPak, you don't need to install this
 
 Normative human-readable protocol text lives at https://docs.tokenpak.ai/protocol (sibling `tokenpak/docs` repo).
+
+## Check an integration
+
+Install the [conformance validator](tokenpak_tip_validator/README.md) when you need to check a manifest, profile or set of wire headers. The CLI and core proxy are separate packages. The 0.1.1 validator wheel requires a registry checkout for schema and profile checks. The updated source bundles its schemas and capability catalog in the wheel.
 
 ## Supported Platforms
 

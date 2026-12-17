@@ -35,19 +35,15 @@ _SCHEMA_PATHS: dict[str, tuple[str, str]] = {
 
 
 def _registry_root() -> Path:
-    """Locate the registry root.
-
-    Falls back from env var ``TOKENPAK_REGISTRY_ROOT`` to the parent
-    directory of this package (the installed PyPI layout matches the
-    repo layout: ``registry/{schemas,tokenpak_tip_validator}``).
-    """
+    """Use an explicit registry, then packaged data or a source checkout."""
     import os
 
     env = os.environ.get("TOKENPAK_REGISTRY_ROOT")
     if env:
         return Path(env)
-    # Package is installed at <root>/tokenpak_tip_validator/schema.py
-    return Path(__file__).resolve().parent.parent
+    package = Path(__file__).resolve().parent
+    data = package / "_data"
+    return data if data.is_dir() else package.parent
 
 
 def load_schema(short_name: str) -> dict[str, Any]:

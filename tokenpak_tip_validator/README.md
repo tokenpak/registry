@@ -1,30 +1,45 @@
 # tokenpak-tip-validator
 
-Conformance validator for the **TokenPak Integration Protocol (TIP-1.0)**.
+Conformance validator for the **TokenPak Integrity Protocol (TIP-1.0)**.
 
-Install:
+## Install
 
 ```bash
-pip install tokenpak-tip-validator
+python -m pip install tokenpak-tip-validator
+python -m pip show tokenpak-tip-validator
 ```
+
+For validator 0.1.1, run schema and profile checks from a registry checkout with the registry root set to the checkout directory. For example, from the repository root in a POSIX shell, use this command.
+
+```bash
+export TOKENPAK_REGISTRY_ROOT="$PWD"
+```
+
+In PowerShell, use the equivalent setting for the current session.
+
+```powershell
+$env:TOKENPAK_REGISTRY_ROOT = (Get-Location).Path
+```
+
+Wheels built from 0.1.2 include the schemas and capability catalog. Leave the variable unset to use the bundled files. Set it only to select a different local registry.
 
 ## Use
 
-**Validate a manifest:**
+### Validate a manifest
 
 ```bash
 python -m tokenpak_tip_validator --schema adapter --input my-manifest.json
 ```
 
-**Check profile compliance:**
+### Check profile compliance
 
 ```bash
 python -m tokenpak_tip_validator \
     --profile tip-proxy \
-    --capabilities "tip.compression.v1,tip.cache.provider-observer,tip.telemetry.wire-side"
+    --capabilities "tip.compression.v1,tip.cache.provider-observer,tip.telemetry.wire-side,tip.byte-preserved-passthrough,tip.routing.fallback-chain,tip.security.dlp-redaction"
 ```
 
-**Validate wire headers:**
+### Validate wire headers
 
 ```bash
 python -m tokenpak_tip_validator --wire response --input captured-headers.json
